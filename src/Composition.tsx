@@ -1,25 +1,23 @@
-import { CalculateMetadataFunction, Composition } from "remotion";
-
-type Props = {};
-
-const calculateMetadata: CalculateMetadataFunction<Props> = () => {
-  return {};
-};
+import { Composition } from "remotion";
+import { Lyrics, loadChunks } from "./lyrics";
+import { fontReady } from "./font";
 
 export const MyComposition = () => {
   return (
     <Composition
-      id="MyComp"
-      component={MyComponent}
-      durationInFrames={60}
+      id="Lyrics"
+      component={Lyrics}
+      width={1920}
+      height={1080}
       fps={30}
-      width={1280}
-      height={720}
-      calculateMetadata={calculateMetadata}
+      durationInFrames={300}
+      defaultProps={{ chunks: [] }}
+      calculateMetadata={async () => {
+        await fontReady;
+        const chunks = await loadChunks();
+        const last = chunks.length ? chunks[chunks.length - 1].end : 10;
+        return { props: { chunks }, durationInFrames: Math.ceil((last + 1.5) * 30) };
+      }}
     />
   );
-};
-
-export const MyComponent: React.FC<Props> = () => {
-  return null;
 };
