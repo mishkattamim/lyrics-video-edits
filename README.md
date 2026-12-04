@@ -1,54 +1,77 @@
-# Remotion video
+# Lyric Video Generator
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Automated Remotion-based lyric video creation. Upload your song, background, and lyrics—get a synchronized video.
 
-Welcome to your Remotion project!
+## Quick Start
 
-## Commands
+### With Claude Code
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```bash
+/lyric-video-create
 ```
 
-**Start Preview**
+The skill will guide you through uploading assets and render your video.
 
-```console
-npm run dev
+### Manual Setup
+
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+2. **Add your assets** to `public/`:
+   - `song.mp3` - Your audio track
+   - `bg.mp4` - Background video (10+ seconds recommended)
+   - `song.edited.srt` - Lyrics in SRT format
+   - `fonts/YourFont.ttf` - (Optional) Custom font
+
+3. **Preview**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Render**:
+   ```bash
+   npx remotion render src/index.ts Lyrics out/video.mp4
+   ```
+
+## SRT Format
+
+Your lyrics file should be standard SRT format:
+
+```
+1
+00:00:00,000 --> 00:00:01,500
+BEEN WAITING
+
+2
+00:00:01,500 --> 00:00:03,000
+A MOVE
 ```
 
-**Render video**
+## Customization
 
-```console
-npx remotion render
+Edit `src/lyrics.tsx` (lines 10-16):
+
+```typescript
+const fontFamily = "Outfit, sans-serif";
+const TEXT = "#def2ff";      // Normal word color
+const ACCENT = "#98D8FC";    // Active word color
+const WORDS_PER_SCREEN = 4;  // Words per phrase
 ```
 
-**Upgrade Remotion**
+## Technical Details
 
-```console
-npx remotion upgrade
-```
+- **Resolution**: 1920×1080 (landscape) or 1080×1920 (portrait)
+- **FPS**: 30
+- **Background**: Looping with crossfade, zoom animation, film grain
+- **Text**: Spring-based entrance, word-by-word highlight
 
-## Docs
+## Requirements
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
+- Node.js ≥20.19.0
+- Remotion 4.0.548+
 
 ## License
 
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+MIT
